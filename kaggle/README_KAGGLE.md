@@ -45,6 +45,56 @@ python kaggle/kgl.py fetch                        # copies results/<run>/ into t
 - `fetch` never overwrites: if `results/<run>` already exists it refuses, and the downloaded copy stays in `kaggle/_staging/output/results/<run>/`.
 - After any code change: `python kaggle/kgl.py update-code -m "what changed"`, then wait a few minutes before the next push. `push` warns you if the local code differs from the last upload made from this laptop.
 
+## Getting the weights onto another computer
+
+`ckpt.pt` and `feats.npz` are not in git. Kaggle can carry them instead of Google Drive. All commands run in PowerShell, in the project folder, with the venv active.
+
+| Runs | Size | How to get them |
+|---|---|---|
+| `baseline_u12`, `jepa_u12` | about 1.4 GB | Already in the output of the `reid-train` script |
+| `baseline_s0..s2`, `jepa_s0..s2`, `tangent_s0`, `random_s0`, `invariant_s0` | about 1.3 GB | Upload once as a private dataset (below) |
+| `val_*` | about 0.8 GB | Skip. Only used to choose λ; their metrics are in git |
+| `kaggle_smoke_u12` | about 0.7 GB | Skip. Pipeline test |
+
+### On the old computer (once, before expiring the Kaggle token)
+
+```powershell
+$runs = "baseline_s0","baseline_s1","baseline_s2","jepa_s0","jepa_s1","jepa_s2","tangent_s0","random_s0","invariant_s0"
+foreach ($r in $runs) { robocopy "results\$r" "kaggle\_staging\weights\$r" ckpt.pt feats.npz }
+'{"title": "reid-weights", "id": "mahfuzurmahimrahman/reid-weights", "licenses": [{"name": "other"}]}' | Set-Content kaggle\_staging\weights\dataset-metadata.json
+kaggle datasets create -p kaggle\_staging\weights --dir-mode zip   # private unless you add --public
+kaggle datasets status mahfuzurmahimrahman/reid-weights            # wait for "ready"
+kaggle datasets files mahfuzurmahimrahman/reid-weights
+```
+
+Before giving the computer away, test the download commands below and check that each run folder has its own `ckpt.pt`.
+
+### On the new computer (after cloning and creating a new token)
+
+```powershell
+# The nine laptop runs
+kaggle datasets download -d mahfuzurmahimrahman/reid-weights -p kaggle\_staging\weights_dl --unzip
+robocopy kaggle\_staging\weights_dl results ckpt.pt feats.npz /S
+
+# The two 12-block runs. Do this before pushing any new job, which replaces this output
+kaggle kernels output mahfuzurmahimrahman/reid-train -p kaggle\_staging\output
+robocopy kaggle\_staging\output\results results ckpt.pt feats.npz /S
+
+python demo.py    # checks that baseline_s0 and tangent_s0 load
+```
+
+Use these commands rather than `kgl.py fetch`: `fetch` refuses run folders that already exist, and they do after cloning.
+
+### If a checkpoint is missing: retrain it
+
+Settings are saved under `args` in each `results/<run>/metrics.json`. Train into a separate folder so the recorded results are not overwritten, for example:
+
+```powershell
+python train.py --method jepa --seed 1 --name jepa_s1 --out results_retrain
+```
+
+For `val_*` runs add `--val-ids 100` and the λ value. Retrained numbers can differ slightly from the originals. `run_rest.ps1` skips any run that already has a `metrics.json`, so it will not retrain them.
+
 ## Fair comparisons
 
 - Laptop runs train 2 CLIP blocks (`--unfreeze 2`, the default). Runs with `--unfreeze 12` are a different setting, and their numbers must not be compared with laptop runs. `push` prints a warning when `--unfreeze` is not 2.

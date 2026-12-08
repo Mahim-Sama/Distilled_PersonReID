@@ -34,7 +34,7 @@ CSE 553 project. An adaptation of my proposal "Self-Distilled Action Tangent Fie
 | `data/` | No, download it again |
 | `.venv/` | No, and do not copy it: it does not work after being moved |
 
-The simplest safe option is to copy the whole project folder except `.venv/` and `data/`.
+The simplest safe option is to copy the whole project folder except `.venv/` and `data/`. If you lack the storage, move the weights through Kaggle: see "Getting the weights onto another computer" in [kaggle/README_KAGGLE.md](kaggle/README_KAGGLE.md).
 
 ## 1. Environment
 
