@@ -1,0 +1,23 @@
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\optim\lr_scheduler.py:139: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn("Detected call of `lr_scheduler.step()` before `optimizer.step()`. "
+[jepa_s1] loading 12936 training images (751 identities) into RAM ...
+[jepa_s1] it     0/1500  loss 11.189  id 6.619  tri 4.054  pred 0.5158  tan_frac 0.006  emb_frac 0.0046  11s
+[jepa_s1] it   100/1500  loss 7.782  id 6.288  tri 1.200  pred 0.2942  tan_frac 0.055  emb_frac 0.0975  200s
+[jepa_s1] it   200/1500  loss 5.260  id 4.641  tri 0.493  pred 0.1268  tan_frac 0.068  emb_frac 0.0505  382s
+[jepa_s1] it   300/1500  loss 4.328  id 3.878  tri 0.389  pred 0.0607  tan_frac 0.056  emb_frac 0.0412  582s
+[jepa_s1] it   400/1500  loss 4.003  id 3.373  tri 0.596  pred 0.0342  tan_frac 0.047  emb_frac 0.0487  780s
+[jepa_s1] it   500/1500  loss 2.984  id 2.603  tri 0.358  pred 0.0227  tan_frac 0.040  emb_frac 0.0460  973s
+[jepa_s1] it   600/1500  loss 2.482  id 2.170  tri 0.294  pred 0.0179  tan_frac 0.042  emb_frac 0.0624  1231s
+[jepa_s1] it   700/1500  loss 2.370  id 2.087  tri 0.270  pred 0.0140  tan_frac 0.040  emb_frac 0.0756  1580s
+[jepa_s1] it   800/1500  loss 1.951  id 1.718  tri 0.221  pred 0.0113  tan_frac 0.035  emb_frac 0.0850  1922s
+[jepa_s1] it   900/1500  loss 1.999  id 1.778  tri 0.210  pred 0.0112  tan_frac 0.037  emb_frac 0.1004  2237s
+[jepa_s1] it  1000/1500  loss 2.084  id 1.814  tri 0.260  pred 0.0106  tan_frac 0.042  emb_frac 0.1005  2453s
+[jepa_s1] it  1100/1500  loss 1.796  id 1.602  tri 0.185  pred 0.0094  tan_frac 0.034  emb_frac 0.0939  2665s
+[jepa_s1] it  1200/1500  loss 1.885  id 1.638  tri 0.237  pred 0.0090  tan_frac 0.034  emb_frac 0.1070  2859s
+[jepa_s1] it  1300/1500  loss 2.037  id 1.736  tri 0.292  pred 0.0091  tan_frac 0.039  emb_frac 0.1087  3056s
+[jepa_s1] it  1400/1500  loss 1.735  id 1.584  tri 0.142  pred 0.0084  tan_frac 0.031  emb_frac 0.1010  3257s
+[jepa_s1] it  1499/1500  loss 1.921  id 1.685  tri 0.228  pred 0.0090  tan_frac 0.039  emb_frac 0.1018  3461s
+[jepa_s1] test (official Market-1501 query/gallery): mAP 51.25  R1 73.31  R5 88.00  R10 91.95  cam-probe 80.5% (chance 24.4%)
+[jepa_s1] canonicalised: mAP 54.37  R1 75.30  R5 89.37  R10 92.76  cam-probe 35.8%

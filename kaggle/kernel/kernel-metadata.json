@@ -1,0 +1,19 @@
+{
+  "id": "mahfuzurmahimrahman/reid-train",
+  "title": "reid-train",
+  "code_file": "run_on_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": [
+    "mahfuzurmahimrahman/reid-code",
+    "pengcw1/market-1501"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

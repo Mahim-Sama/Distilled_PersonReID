@@ -1,0 +1,22 @@
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\optim\lr_scheduler.py:139: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn("Detected call of `lr_scheduler.step()` before `optimizer.step()`. "
+[baseline_s2] loading 12936 training images (751 identities) into RAM ...
+[baseline_s2] it     0/1500  loss 11.476  id 6.623  tri 4.853  pred 0.0000  tan_frac 0.000  emb_frac nan  15s
+[baseline_s2] it   100/1500  loss 7.726  id 6.289  tri 1.437  pred 0.0000  tan_frac 0.000  emb_frac nan  112s
+[baseline_s2] it   200/1500  loss 5.506  id 4.942  tri 0.564  pred 0.0000  tan_frac 0.000  emb_frac nan  198s
+[baseline_s2] it   300/1500  loss 3.825  id 3.476  tri 0.349  pred 0.0000  tan_frac 0.000  emb_frac nan  255s
+[baseline_s2] it   400/1500  loss 3.232  id 3.004  tri 0.228  pred 0.0000  tan_frac 0.000  emb_frac nan  307s
+[baseline_s2] it   500/1500  loss 3.074  id 2.635  tri 0.439  pred 0.0000  tan_frac 0.000  emb_frac nan  358s
+[baseline_s2] it   600/1500  loss 2.490  id 2.240  tri 0.249  pred 0.0000  tan_frac 0.000  emb_frac nan  410s
+[baseline_s2] it   700/1500  loss 2.132  id 1.880  tri 0.252  pred 0.0000  tan_frac 0.000  emb_frac nan  462s
+[baseline_s2] it   800/1500  loss 2.048  id 1.861  tri 0.187  pred 0.0000  tan_frac 0.000  emb_frac nan  513s
+[baseline_s2] it   900/1500  loss 2.180  id 1.894  tri 0.286  pred 0.0000  tan_frac 0.000  emb_frac nan  565s
+[baseline_s2] it  1000/1500  loss 2.197  id 1.940  tri 0.257  pred 0.0000  tan_frac 0.000  emb_frac nan  617s
+[baseline_s2] it  1100/1500  loss 1.797  id 1.655  tri 0.142  pred 0.0000  tan_frac 0.000  emb_frac nan  669s
+[baseline_s2] it  1200/1500  loss 1.904  id 1.677  tri 0.227  pred 0.0000  tan_frac 0.000  emb_frac nan  721s
+[baseline_s2] it  1300/1500  loss 2.050  id 1.713  tri 0.337  pred 0.0000  tan_frac 0.000  emb_frac nan  773s
+[baseline_s2] it  1400/1500  loss 2.046  id 1.763  tri 0.283  pred 0.0000  tan_frac 0.000  emb_frac nan  825s
+[baseline_s2] it  1499/1500  loss 1.823  id 1.643  tri 0.180  pred 0.0000  tan_frac 0.000  emb_frac nan  876s
+[baseline_s2] test (official Market-1501 query/gallery): mAP 51.44  R1 73.49  R5 87.80  R10 92.01  cam-probe 80.1% (chance 24.4%)

@@ -1,0 +1,4 @@
+A = baseline_s0, B = tangent_s0, 3368 queries
+top-1 wrong in A, right in B (B fixes): 27
+top-1 right in A, wrong in B (B breaks): 101
+top-1 wrong in both: 849

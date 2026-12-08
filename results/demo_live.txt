@@ -1,0 +1,10 @@
+Live mini-evaluation (60 queries, 1618 gallery images; easier than the full test set)
+   baseline_s0:  mAP 72.01  R1 90.00  R5 95.00  R10 96.67
+       jepa_s0:  mAP 71.54  R1 88.33  R5 95.00  R10 96.67
+   (canonical):  mAP 75.53  R1 91.67  R5 95.00  R10 95.00
+    tangent_s0:  mAP 69.71  R1 88.33  R5 93.33  R10 96.67
+   (canonical):  mAP 70.05  R1 88.33  R5 95.00  R10 98.33
+     random_s0:  mAP 72.28  R1 88.33  R5 95.00  R10 96.67
+   (canonical):  mAP 72.76  R1 90.00  R5 95.00  R10 96.67
+  invariant_s0:  mAP 68.62  R1 85.00  R5 93.33  R10 95.00
+   (canonical):  mAP 69.45  R1 86.67  R5 93.33  R10 93.33

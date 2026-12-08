@@ -1,0 +1,15 @@
+{
+  "runs": [
+    {
+      "method": "baseline",
+      "name": "baseline_u12"
+    },
+    {
+      "method": "jepa",
+      "name": "jepa_u12"
+    }
+  ],
+  "iters": 6000,
+  "unfreeze": 12,
+  "extra": []
+}

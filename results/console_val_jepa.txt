@@ -1,0 +1,23 @@
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\optim\lr_scheduler.py:139: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn("Detected call of `lr_scheduler.step()` before `optimizer.step()`. "
+[val_jepa] loading 11342 training images (651 identities) into RAM ...
+[val_jepa] it     0/1500  loss 11.904  id 6.475  tri 4.870  pred 0.5591  tan_frac 0.005  emb_frac 0.0036  2s
+[val_jepa] it   100/1500  loss 7.488  id 6.201  tri 1.006  pred 0.2811  tan_frac 0.063  emb_frac 0.0728  114s
+[val_jepa] it   200/1500  loss 5.387  id 4.663  tri 0.573  pred 0.1510  tan_frac 0.070  emb_frac 0.0412  226s
+[val_jepa] it   300/1500  loss 4.159  id 3.680  tri 0.412  pred 0.0679  tan_frac 0.053  emb_frac 0.0500  338s
+[val_jepa] it   400/1500  loss 3.076  id 2.811  tri 0.228  pred 0.0380  tan_frac 0.051  emb_frac 0.0522  438s
+[val_jepa] it   500/1500  loss 2.609  id 2.378  tri 0.206  pred 0.0244  tan_frac 0.037  emb_frac 0.0598  496s
+[val_jepa] it   600/1500  loss 2.099  id 1.786  tri 0.293  pred 0.0191  tan_frac 0.043  emb_frac 0.0837  554s
+[val_jepa] it   700/1500  loss 2.622  id 2.182  tri 0.424  pred 0.0160  tan_frac 0.044  emb_frac 0.0918  613s
+[val_jepa] it   800/1500  loss 1.898  id 1.658  tri 0.228  pred 0.0124  tan_frac 0.035  emb_frac 0.1051  671s
+[val_jepa] it   900/1500  loss 1.730  id 1.515  tri 0.204  pred 0.0114  tan_frac 0.042  emb_frac 0.1092  729s
+[val_jepa] it  1000/1500  loss 1.878  id 1.622  tri 0.246  pred 0.0108  tan_frac 0.037  emb_frac 0.1097  787s
+[val_jepa] it  1100/1500  loss 2.225  id 1.839  tri 0.375  pred 0.0108  tan_frac 0.041  emb_frac 0.1265  845s
+[val_jepa] it  1200/1500  loss 1.739  id 1.539  tri 0.192  pred 0.0092  tan_frac 0.034  emb_frac 0.1227  904s
+[val_jepa] it  1300/1500  loss 1.913  id 1.650  tri 0.254  pred 0.0093  tan_frac 0.040  emb_frac 0.1149  962s
+[val_jepa] it  1400/1500  loss 1.765  id 1.538  tri 0.219  pred 0.0091  tan_frac 0.033  emb_frac 0.1120  1020s
+[val_jepa] it  1499/1500  loss 1.882  id 1.618  tri 0.255  pred 0.0097  tan_frac 0.040  emb_frac 0.1080  1077s
+[val_jepa] val (held-out train identities): mAP 72.27  R1 85.45  R5 93.98  R10 96.05  cam-probe 67.8% (chance 24.9%)
+[val_jepa] canonicalised: mAP 76.14  R1 88.08  R5 94.67  R10 96.55  cam-probe 24.9%

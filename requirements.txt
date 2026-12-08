@@ -1,0 +1,17 @@
+# Python 3.11 (developed on 3.11.4). Versions copied from the original .venv.
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.0.1+cu118
+torchvision==0.15.2+cu118
+transformers==4.41.2
+tokenizers==0.19.1
+huggingface_hub==0.36.2
+safetensors==0.8.0
+numpy==1.23.5
+scipy==1.15.3
+scikit-learn==1.3.0
+matplotlib==3.7.1
+pillow==10.3.0
+tqdm==4.65.0
+# Dataset download and Kaggle GPU runs
+kaggle==2.2.5
+kagglehub==1.0.3

@@ -1,0 +1,9 @@
+Implement the idea on the PDF: 
+"Q:\NSU\CSE_553\Project\Self_Distilled_Action_Tangent_Fields_for_Latent_World_Models_Project_Proposal.pdf" 
+-to a person reidentification project as the faculty said that we have to do a 
+person reidentification project. As the faculty told us to do study on self distillatiion
+and token pruning and choose one of the two methods for our project. We were first told
+to give proposal on self distillation and token pruning, but then he decided to do the 
+work on person reidentification usiing our study on token pruning or self distillation. 
+I chose to convert the idea of my study in the PDF file (self-distillation of world models) 
+for person reidentification task.

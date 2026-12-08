@@ -1,0 +1,15 @@
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\optim\lr_scheduler.py:139: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn("Detected call of `lr_scheduler.step()` before `optimizer.step()`. "
+[val_baseline] loading 11342 training images (651 identities) into RAM ...
+[val_baseline] it     0/1500  loss 11.345  id 6.475  tri 4.870  pred 0.0000  tan_frac 0.000  emb_frac nan  2s
+[val_baseline] it   100/1500  loss 6.852  id 6.176  tri 0.676  pred 0.0000  tan_frac 0.000  emb_frac nan  54s
+[val_baseline] it   200/1500  loss 5.286  id 4.668  tri 0.618  pred 0.0000  tan_frac 0.000  emb_frac nan  105s
+[val_baseline] it   300/1500  loss 4.046  id 3.715  tri 0.331  pred 0.0000  tan_frac 0.000  emb_frac nan  157s
+[val_baseline] it   400/1500  loss 3.052  id 2.773  tri 0.279  pred 0.0000  tan_frac 0.000  emb_frac nan  209s
+[val_baseline] it   500/1500  loss 2.691  id 2.469  tri 0.222  pred 0.0000  tan_frac 0.000  emb_frac nan  260s
+[val_baseline] it   600/1500  loss 2.453  id 2.112  tri 0.340  pred 0.0000  tan_frac 0.000  emb_frac nan  312s
+[val_baseline] it   700/1500  loss 2.502  id 2.102  tri 0.400  pred 0.0000  tan_frac 0.000  emb_frac nan  365s
+[val_baseline] it   800/1500  loss 1.948  id 1.716  tri 0.232  pred 0.0000  tan_frac 0.000  emb_frac nan  519s
+[val_baseline] it   900/1500  loss 1.778  id 1.568  tri 0.209  pred 0.0000  tan_frac 0.000  emb_frac nan  745s

@@ -1,0 +1,34 @@
+# Kaggle credentials and other secrets must never enter the project
+kaggle.json
+.kaggle/
+access_token
+.env
+*.env
+
+# Local staging for Kaggle uploads and downloads (see kaggle/README_KAGGLE.md)
+kaggle/_staging/
+
+# Virtual environment and Python caches (rebuild from requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# Datasets (download again), but keep the download script
+data/*
+!data/download.py
+
+# Large binaries: over GitHub's limits. Back these up by hand (README, "Moving to another computer")
+*.pt
+*.npz
+*.zip
+
+# Throwaway outputs from code tests
+results_fake/
+results_check/
+
+# Editor and OS files
+.vscode/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store

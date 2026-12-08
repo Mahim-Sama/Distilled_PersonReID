@@ -1,0 +1,16 @@
+{
+  "mAP": 12.390851645603655,
+  "num_query": 11659,
+  "num_gallery": 82161,
+  "Rank-1": 33.2532807273351,
+  "Rank-5": 50.08148211681962,
+  "Rank-10": 57.397718500729056,
+  "cam_probe_acc": 72.19641672196417,
+  "cam_probe_chance": 14.399469143994692,
+  "run": "baseline_s0",
+  "method": "baseline",
+  "seed": 0,
+  "unfreeze": 2,
+  "iters": 1500,
+  "split": "MSMT17 test (trained on Market-1501)"
+}

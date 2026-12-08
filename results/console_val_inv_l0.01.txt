@@ -1,0 +1,23 @@
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\_utils.py:776: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Q:\NSU\CSE_553\Project\.venv\Lib\site-packages\torch\optim\lr_scheduler.py:139: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn("Detected call of `lr_scheduler.step()` before `optimizer.step()`. "
+[val_inv_l0.01] loading 11342 training images (651 identities) into RAM ...
+[val_inv_l0.01] it     0/1500  loss 11.904  id 6.475  tri 4.870  pred 0.5591  tan_frac 0.005  emb_frac 0.0036  1s
+[val_inv_l0.01] it   100/1500  loss 7.488  id 6.201  tri 1.006  pred 0.2811  tan_frac 0.063  emb_frac 0.0728  59s
+[val_inv_l0.01] it   200/1500  loss 5.439  id 4.667  tri 0.567  pred 0.1505  tan_frac 0.069  emb_frac 0.0352  117s
+[val_inv_l0.01] it   300/1500  loss 4.208  id 3.685  tri 0.403  pred 0.0673  tan_frac 0.049  emb_frac 0.0342  175s
+[val_inv_l0.01] it   400/1500  loss 3.139  id 2.823  tri 0.224  pred 0.0375  tan_frac 0.043  emb_frac 0.0356  233s
+[val_inv_l0.01] it   500/1500  loss 2.680  id 2.382  tri 0.203  pred 0.0241  tan_frac 0.030  emb_frac 0.0467  291s
+[val_inv_l0.01] it   600/1500  loss 2.210  id 1.792  tri 0.294  pred 0.0188  tan_frac 0.031  emb_frac 0.0685  349s
+[val_inv_l0.01] it   700/1500  loss 2.764  id 2.189  tri 0.432  pred 0.0158  tan_frac 0.033  emb_frac 0.0828  407s
+[val_inv_l0.01] it   800/1500  loss 2.062  id 1.667  tri 0.232  pred 0.0122  tan_frac 0.026  emb_frac 0.0981  465s
+[val_inv_l0.01] it   900/1500  loss 1.898  id 1.518  tri 0.201  pred 0.0112  tan_frac 0.029  emb_frac 0.1095  523s
+[val_inv_l0.01] it  1000/1500  loss 2.061  id 1.631  tri 0.247  pred 0.0107  tan_frac 0.027  emb_frac 0.1117  581s
+[val_inv_l0.01] it  1100/1500  loss 2.427  id 1.842  tri 0.380  pred 0.0106  tan_frac 0.029  emb_frac 0.1264  639s
+[val_inv_l0.01] it  1200/1500  loss 1.949  id 1.541  tri 0.197  pred 0.0091  tan_frac 0.025  emb_frac 0.1320  697s
+[val_inv_l0.01] it  1300/1500  loss 2.103  id 1.649  tri 0.249  pred 0.0092  tan_frac 0.028  emb_frac 0.1276  755s
+[val_inv_l0.01] it  1400/1500  loss 1.948  id 1.536  tri 0.210  pred 0.0090  tan_frac 0.023  emb_frac 0.1253  814s
+[val_inv_l0.01] it  1499/1500  loss 2.081  id 1.625  tri 0.251  pred 0.0096  tan_frac 0.031  emb_frac 0.1271  871s
+[val_inv_l0.01] val (held-out train identities): mAP 72.75  R1 86.20  R5 93.98  R10 96.05  cam-probe 63.3% (chance 24.9%)
+[val_inv_l0.01] canonicalised: mAP 76.31  R1 88.21  R5 94.92  R10 96.68  cam-probe 24.9%
