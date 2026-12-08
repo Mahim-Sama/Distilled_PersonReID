@@ -149,6 +149,16 @@ class ClipReID(nn.Module):
             for pe, ps in zip(ema.parameters(), stu.parameters()):
                 pe.mul_(m).add_(ps.detach(), alpha=1 - m)
 
+    @staticmethod
+    @torch.no_grad()
+    def ema_gap(student, teacher):
+        """||student - teacher|| / ||student|| over all weights: how far the EMA teacher trails."""
+        d = n = 0.0
+        for ps, pt in zip(student.parameters(), teacher.parameters()):
+            d += (ps.float() - pt.float()).pow(2).sum().item()
+            n += ps.float().pow(2).sum().item()
+        return (d / max(n, 1e-30)) ** 0.5
+
     @torch.no_grad()
     def embed(self, x):
         """Retrieval feature used at test time: BNNeck(z), L2-normalised."""

@@ -11,7 +11,8 @@
   "machine_shape": "",
   "dataset_sources": [
     "mahfuzurmahimrahman/reid-code",
-    "pengcw1/market-1501"
+    "pengcw1/market-1501",
+    "ouassimaazzouzi/msmt17"
   ],
   "competition_sources": [],
   "kernel_sources": [],

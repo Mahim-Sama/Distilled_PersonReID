@@ -1,0 +1,19 @@
+{
+  "iters": 1500,
+  "unfreeze": 2,
+  "extra": [],
+  "runs": [
+    {"method": "baseline",  "name": "check_baseline_s0"},
+
+    {"method": "baseline",  "name": "baseline_u12_s1", "iters": 6000, "unfreeze": 12, "extra": ["--seed", "1"], "msmt17": true},
+    {"method": "jepa",      "name": "jepa_u12_s1",     "iters": 6000, "unfreeze": 12, "extra": ["--seed", "1"], "msmt17": true},
+    {"method": "baseline",  "name": "baseline_u12_s2", "iters": 6000, "unfreeze": 12, "extra": ["--seed", "2"], "msmt17": true},
+    {"method": "jepa",      "name": "jepa_u12_s2",     "iters": 6000, "unfreeze": 12, "extra": ["--seed", "2"], "msmt17": true},
+
+    {"method": "invariant", "name": "invariant_l0.1_s0", "extra": ["--lam-inv", "0.1", "--seed", "0"], "msmt17": true},
+    {"method": "invariant", "name": "invariant_l0.1_s1", "extra": ["--lam-inv", "0.1", "--seed", "1"], "msmt17": true},
+    {"method": "invariant", "name": "invariant_l0.1_s2", "extra": ["--lam-inv", "0.1", "--seed", "2"], "msmt17": true},
+
+    {"method": "baseline",  "name": "val_baseline", "extra": ["--val-ids", "100"]}
+  ]
+}

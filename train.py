@@ -96,7 +96,8 @@ def main():
     # ------------------------------------------------------------- training
     log = open(os.path.join(out, "log.csv"), "w", newline="")
     writer = csv.writer(log)
-    writer.writerow(["iter", "loss", "id", "triplet", "pred", "tangent_frac", "embed_tangent_frac", "sec"])
+    writer.writerow(["iter", "loss", "id", "triplet", "pred", "tangent_frac", "embed_tangent_frac", "sec",
+                     "ema_gap_head", "ema_gap_pred"])
     model.train()
     t0 = time.time()
     for it in range(a.iters):
@@ -153,9 +154,14 @@ def main():
         model.update_ema(a.ema)
 
         if it % 20 == 0 or it == a.iters - 1:
+            # Teacher-student gap: ||student - teacher|| / ||student|| over the weights of the
+            # encoder top and of the predictor (nan for the baseline, which has no predictor).
+            gap_h = model.ema_gap(model.head, model.ema_head)
+            gap_p = model.ema_gap(model.predictor, model.ema_predictor) if use_pred else float("nan")
             row = [it, loss.item(), l_id.item(), l_tri.item(), float(l_pred), float(frac), float(efrac),
-                   time.time() - t0]
-            writer.writerow([f"{v:.5f}" if isinstance(v, float) else v for v in row])
+                   time.time() - t0, gap_h, gap_p]
+            writer.writerow([f"{v:.5f}" if isinstance(v, float) else v for v in row[:8]]
+                            + [f"{v:.3e}" for v in row[8:]])
             log.flush()
         if it % 100 == 0 or it == a.iters - 1:
             print(f"[{name}] it {it:5d}/{a.iters}  loss {loss.item():.3f}  id {l_id.item():.3f}  "

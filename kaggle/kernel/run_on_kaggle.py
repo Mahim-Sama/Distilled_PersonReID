@@ -10,7 +10,9 @@ Steps:
    transformers versions.)
 3. Copy the code from the reid-code dataset to a scratch folder and find Market-1501.
 4. Run train.py with the job settings; results go to /kaggle/working/results/<run>/,
-   the only place Kaggle keeps after the session ends.
+   the only place Kaggle keeps after the session ends. A run may carry its own "iters",
+   "unfreeze" and "extra" (kgl.py push --plan), which replace or extend the job's.
+5. Runs marked "msmt17" are then scored on MSMT17 with eval_cross.py (no retraining).
 """
 import json
 import os
@@ -94,12 +96,26 @@ def main():
     runs = job.get("runs") or [{"method": job["method"], "name": job["name"]}]
     failed = []
     for r in runs:
-        cmd = [sys.executable, "train.py", "--method", r["method"], "--iters", str(job["iters"]),
-               "--unfreeze", str(job["unfreeze"]), "--name", r["name"],
-               "--data", data_root, "--out", out] + job["extra"]
+        cmd = [sys.executable, "train.py", "--method", r["method"],
+               "--iters", str(r.get("iters", job["iters"])),
+               "--unfreeze", str(r.get("unfreeze", job["unfreeze"])), "--name", r["name"],
+               "--data", data_root, "--out", out] + job.get("extra", []) + r.get("extra", [])
         print("running:", " ".join(cmd), flush=True)
         if subprocess.run(cmd, cwd=CODE).returncode != 0:
             failed.append(r["name"])
+
+    # Cross-domain scoring of the runs that asked for it and finished training.
+    cross = [r["name"] for r in runs if r.get("msmt17") and r["name"] not in failed]
+    if cross:
+        msmt = find_dir(lambda d, f: "list_query.txt" in f and "list_gallery.txt" in f and "test" in d)
+        if msmt is None:
+            print(f"MSMT17 (list_query.txt, list_gallery.txt, test/) not found under {INPUT}", flush=True)
+            failed.append("msmt17")
+        else:
+            cmd = [sys.executable, "eval_cross.py", "--runs", *cross, "--data", msmt, "--out", out]
+            print("running:", " ".join(cmd), flush=True)
+            if subprocess.run(cmd, cwd=CODE).returncode != 0:
+                failed.append("msmt17")
     subprocess.run([sys.executable, "make_report.py", out], cwd=CODE, check=False)
     if failed:
         raise SystemExit(f"FAILED runs: {failed}")

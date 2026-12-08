@@ -2,6 +2,7 @@
 
     python eval_cross.py --runs baseline_s0 jepa_s0
     python eval_cross.py --runs baseline_s0 --limit 500      # quick check on a subset
+    python eval_cross.py                                      # only rebuild results/cross_msmt17.md
 
 For each run, the MSMT17 query and gallery images (the official test lists) are embedded
 with the saved checkpoint and scored with the same protocol as Market-1501 (reid/evaluate.py):
@@ -89,19 +90,21 @@ def evaluate_chunked(qf, qp, qc, gf, gp, gc, step=500):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--runs", nargs="+", required=True)
+    p.add_argument("--runs", nargs="*", default=[],
+                   help="runs to evaluate; with none, only results/cross_msmt17.md is rebuilt")
     p.add_argument("--data", default="data/MSMT17/MSMT17_V1")
     p.add_argument("--out", default="results")
     p.add_argument("--limit", type=int, default=0,
                    help=">0: quick check on the first N query identities only (not a benchmark number)")
     a = p.parse_args()
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    q_items, g_items = list_msmt(a.data, "query"), list_msmt(a.data, "gallery")
-    if a.limit:
-        keep = set(sorted({p for _, p, _ in q_items})[:a.limit])
-        q_items = [it for it in q_items if it[1] in keep]
-        g_items = [it for it in g_items if it[1] in keep]
-    print(f"MSMT17: {len(q_items)} query, {len(g_items)} gallery images")
+    if a.runs:
+        q_items, g_items = list_msmt(a.data, "query"), list_msmt(a.data, "gallery")
+        if a.limit:
+            keep = set(sorted({p for _, p, _ in q_items})[:a.limit])
+            q_items = [it for it in q_items if it[1] in keep]
+            g_items = [it for it in g_items if it[1] in keep]
+        print(f"MSMT17: {len(q_items)} query, {len(g_items)} gallery images")
 
     for r in a.runs:
         ck = torch.load(os.path.join(a.out, r, "ckpt.pt"), map_location="cpu")
@@ -137,7 +140,7 @@ def main():
     fmt = lambda v: f"{v:.2f}" if isinstance(v, float) else str(v)
     rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(a.out, "*", "metrics_msmt17.json")))]
     if rows:
-        with open(os.path.join(a.out, "cross_msmt17.md"), "w") as f:
+        with open(os.path.join(a.out, "cross_msmt17.md"), "w", encoding="utf-8") as f:
             f.write("Trained on Market-1501, tested on MSMT17 (official test lists), no retraining.\n\n")
             f.write("| " + " | ".join(cols) + " |\n|" + "---|" * len(cols) + "\n")
             for m in rows:

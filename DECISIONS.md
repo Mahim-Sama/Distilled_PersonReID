@@ -174,3 +174,10 @@ Forks that actually came up in this project, in order. Each entry: options, choi
 - **Possible causes to check:** (a) the same person labelled with two identities; (b) gallery images labelled 0 ("distractor") or −1 ("junk", dropped) that do show the query person; (c) near-duplicate frames from the same track that end up under different identities; (d) people who simply look alike (similar clothes), which would be real errors.
 - **Status:** Not investigated yet. To be done by hand on the wrong top-ranked results in the figures, before any change to the protocol.
 - **Unsure:** Changing labels would make the numbers incomparable with published Market-1501 results, so any correction should be reported next to the official protocol, not in place of it.
+
+## 29. Finishing runs, all on Kaggle (2026-12-09)
+- **Problem:** Three claims rest on too little: the canonicalisation reversal under full fine-tuning (one seed, entry 25), the λ_inv = 0.1 chosen on validation (never run on the test set, entry 24), and `val_baseline`, which was interrupted (entry 27). The laptop now has 8 GB of RAM, so training moves to Kaggle.
+- **Chose:** One Kaggle session, `kaggle/plans/finish.json`: (1) `check_baseline_s0`, the laptop baseline repeated on Kaggle; (2) `baseline_u12_s1/s2` and `jepa_u12_s1/s2`; (3) `invariant_l0.1_s0/s1/s2` on the test set; (4) `val_baseline`. Groups 2 and 3 are also scored on MSMT17 in the same session.
+- **Why:** Group 1 checks that Kaggle reproduces the laptop number (different library versions, entry 22) before the new invariant runs are paired with the laptop baselines. Three seeds for groups 2 and 3 match the seeds of entry 23. tangent, random and invariant are still not run with 12 blocks.
+- **Also changed:** `log.csv` gets two columns, `ema_gap_head` and `ema_gap_pred`: the relative distance between student and teacher weights. It is logging only and does not change training. Runs named `check_*` are left out of `seeds.md`.
+- **Unsure:** If `check_baseline_s0` differs from `baseline_s0` (51.24) by clearly more than the seed spread (±0.17), the invariant runs need Kaggle baselines of their own, about 45 more minutes.

@@ -53,11 +53,14 @@ mean = lambda v: sum(v) / len(v)
 std = lambda v: (sum((x - mean(v)) ** 2 for x in v) / (len(v) - 1)) ** 0.5 if len(v) > 1 else float("nan")
 pm = lambda v: f"{mean(v):.2f} ± {std(v):.2f}" if len(v) > 1 else f"{mean(v):.2f}"
 
+# Runs named "check_*" repeat an existing run in another environment (laptop vs Kaggle).
+# They stay in summary.md but not here: they would count one seed twice.
+counted = [m for m in runs if not m["run"].startswith("check_")]
 groups = {}
-for m in runs:
+for m in counted:
     if m["split"].startswith("test"):
         groups.setdefault(setting(m, IGNORE), []).append(m)
-base = {(setting(m, IGNORE | METHOD_ONLY), m["seed"]): m for m in runs
+base = {(setting(m, IGNORE | METHOD_ONLY), m["seed"]): m for m in counted
         if m["split"].startswith("test") and m["method"] == "baseline"}
 lines = ["| method | setting | seeds | mAP | Rank-1 | canonical mAP | canonical Rank-1 "
          "| paired Δ mAP vs baseline (plain) | paired Δ mAP vs baseline (canonical) |", "|" + "---|" * 9]

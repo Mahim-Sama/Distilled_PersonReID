@@ -5,7 +5,7 @@
 
 After later code changes:   python kaggle/kgl.py update-code -m "what changed"
 
-Only an explicit allowlist is copied (train.py, make_report.py, reid/*.py) into
+Only an explicit allowlist is copied (train.py, make_report.py, eval_cross.py, reid/*.py) into
 kaggle/_staging/code/, so data/, results*/, .git, __pycache__, *.pt, *.npz and any
 kaggle.json can never be included. A final check refuses to continue if one slipped in.
 """
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(HERE)
 STAGE = os.path.join(HERE, "_staging")
 CODE_STAGE = os.path.join(STAGE, "code")
 UPLOADED_HASH = os.path.join(STAGE, "uploaded_code_hash.txt")
-FILES = ["train.py", "make_report.py"]
+FILES = ["train.py", "make_report.py", "eval_cross.py"]
 FORBIDDEN_NAMES = {"kaggle.json", "__pycache__", ".git", "data"}
 FORBIDDEN_SUFFIXES = (".pt", ".npz")
 

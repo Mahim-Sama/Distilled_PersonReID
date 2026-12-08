@@ -6,8 +6,8 @@ The laptop (RTX 2050, 4 GB) stays the default for development and smoke tests. K
 
 | Piece | Role |
 |---|---|
-| `kaggle/setup_code_dataset.py` | Copies `train.py`, `make_report.py` and `reid/*.py` (an explicit allowlist) into `kaggle/_staging/code/` and uploads them as the private dataset `mahfuzurmahimrahman/reid-code` |
-| `kaggle/kernel/kernel-metadata.json` | The Kaggle script `mahfuzurmahimrahman/reid-train`: private, GPU on, internet on (to download CLIP), datasets `reid-code` and `pengcw1/market-1501` |
+| `kaggle/setup_code_dataset.py` | Copies `train.py`, `make_report.py`, `eval_cross.py` and `reid/*.py` (an explicit allowlist) into `kaggle/_staging/code/` and uploads them as the private dataset `mahfuzurmahimrahman/reid-code` |
+| `kaggle/kernel/kernel-metadata.json` | The Kaggle script `mahfuzurmahimrahman/reid-train`: private, GPU on, internet on (to download CLIP), datasets `reid-code`, `pengcw1/market-1501` and `ouassimaazzouzi/msmt17` |
 | `kaggle/kernel/run_on_kaggle.py` | Runs on Kaggle: prints GPU, torch and transformers versions and free GPU memory, finds the code and Market-1501, runs `train.py`, writes to `/kaggle/working/results/<run>/`. It uses Kaggle's preinstalled packages; `reid/model.py` works with transformers 4.x and 5.x |
 | `kaggle/kernel/job.json` | Settings of the next job, written by `kgl.py push` |
 | `kaggle/kgl.py` | The only command you use day to day: `push`, `status`, `fetch`, `update-code`, `quota-note` |
@@ -41,8 +41,11 @@ python kaggle/kgl.py fetch                        # copies results/<run>/ into t
 ```
 
 - Several methods in one push train one after another in a single session, which is the only way to queue them (the script has one slot, and `fetch` reads only its latest version): `python kaggle/kgl.py push --method baseline jepa --unfreeze 12 --iters 6000 --name u12` gives the runs `baseline_u12` and `jepa_u12`. A session can last 12 hours at most.
+- Runs with **different** settings in one session need a plan file: `python kaggle/kgl.py push --plan kaggle/plans/finish.json`. Each run in the plan can set its own `iters`, `unfreeze` and `extra`, and `"msmt17": true` also scores it on MSMT17 at the end of the session (`metrics_msmt17.json` in the run folder). The format is described in `load_plan` in `kgl.py`.
+- Pushing replaces the output of the previous session on Kaggle. Fetch a finished job before pushing the next one.
+- After a fetch, rebuild the tables on the laptop: `python make_report.py` and `python eval_cross.py` (with no `--runs` it only rewrites `results/cross_msmt17.md`).
 - `--extra "..."` passes more `train.py` flags, for example `--extra "--seed 1 --lam-inv 1.0"`. `--data`, `--out` and the push options cannot go in `--extra`.
-- `fetch` never overwrites: if `results/<run>` already exists it refuses, and the downloaded copy stays in `kaggle/_staging/output/results/<run>/`.
+- `fetch` never overwrites a finished run: if `results/<run>` already exists it refuses (a folder without `metrics.json` is an interrupted run and is replaced), and the downloaded copy stays in `kaggle/_staging/output/results/<run>/`.
 - After any code change: `python kaggle/kgl.py update-code -m "what changed"`, then wait a few minutes before the next push. `push` warns you if the local code differs from the last upload made from this laptop.
 
 ## Getting the weights onto another computer
