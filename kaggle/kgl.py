@@ -69,6 +69,16 @@ def load_plan(path):
     return job
 
 
+def render_launcher(job):
+    """The launcher's source with the job settings written into it. The settings go in as a
+    JSON string read by json.loads: pasting the JSON itself as Python code breaks on true/false/null."""
+    src = open(os.path.join(KERNEL_DIR, "run_on_kaggle.py")).read()
+    marker = "JOB = None  # @JOB@ (replaced by kgl.py push)"
+    if marker not in src:
+        raise SystemExit("job marker not found in run_on_kaggle.py")
+    return src.replace(marker, "JOB = json.loads(" + repr(json.dumps(job)) + ")")
+
+
 def push(a):
     if a.plan:
         if a.method or a.name or a.extra:
@@ -124,12 +134,8 @@ def push(a):
     shutil.rmtree(PUSH_DIR, ignore_errors=True)
     os.makedirs(PUSH_DIR)
     shutil.copy2(os.path.join(KERNEL_DIR, "kernel-metadata.json"), PUSH_DIR)
-    src = open(os.path.join(KERNEL_DIR, "run_on_kaggle.py")).read()
-    marker = "JOB = None  # @JOB@ (replaced by kgl.py push)"
-    if marker not in src:
-        raise SystemExit("job marker not found in run_on_kaggle.py")
     with open(os.path.join(PUSH_DIR, "run_on_kaggle.py"), "w") as f:
-        f.write(src.replace(marker, "JOB = " + json.dumps(job)))
+        f.write(render_launcher(job))
     rc = kaggle("kernels", "push", "-p", PUSH_DIR, "--accelerator", ACCELERATOR)
     if rc == 0:
         print("\nPushed. Check with `python kaggle/kgl.py status`, then `python kaggle/kgl.py fetch`.")
